@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 24% 96%;
+    --foreground: 222 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 12%;
+    --primary: 222 30% 14%;
+    --primary-foreground: 40 24% 97%;
+    --secondary: 40 20% 91%;
+    --secondary-foreground: 222 30% 14%;
+    --muted: 40 15% 90%;
+    --muted-foreground: 222 12% 40%;
+    --accent: 35 76% 55%;
+    --accent-foreground: 222 30% 12%;
+    --destructive: 4 70% 52%;
+    --destructive-foreground: 40 24% 97%;
+    --success: 152 45% 36%;
+    --success-foreground: 40 24% 97%;
+    --border: 222 15% 85%;
+    --input: 222 15% 85%;
+    --ring: 35 76% 55%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 226 28% 8%;
+    --foreground: 40 20% 94%;
+    --card: 226 26% 11%;
+    --card-foreground: 40 20% 94%;
+    --popover: 226 26% 11%;
+    --popover-foreground: 40 20% 94%;
+    --primary: 35 76% 55%;
+    --primary-foreground: 226 28% 8%;
+    --secondary: 226 22% 16%;
+    --secondary-foreground: 40 20% 94%;
+    --muted: 226 20% 16%;
+    --muted-foreground: 224 12% 65%;
+    --accent: 35 76% 55%;
+    --accent-foreground: 226 28% 8%;
+    --destructive: 4 70% 58%;
+    --destructive-foreground: 40 20% 96%;
+    --success: 152 40% 46%;
+    --success-foreground: 226 28% 8%;
+    --border: 226 20% 20%;
+    --input: 226 20% 20%;
+    --ring: 35 76% 55%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card/70 backdrop-blur-xl border border-border/60 shadow-glass-sm;
+  }
+
+  .ledger-rule {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 27px,
+      hsl(var(--border)) 28px
+    );
+  }
+
+  .stat-tick {
+    @apply relative pl-4;
+  }
+  .stat-tick::before {
+    content: "";
+    @apply absolute left-0 top-1 h-4 w-[3px] rounded-full bg-accent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
